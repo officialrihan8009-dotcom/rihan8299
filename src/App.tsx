@@ -336,7 +336,7 @@ export default function App() {
                   fallbackTitle={profile.name}
                   className={
                     profile.heroImage === DEFAULT_PROFILE.heroImage
-                      ? 'h-full w-full -scale-x-100 object-cover object-[32%_24%] contrast-[1.06] saturate-[1.06] brightness-[0.96]'
+                      ? 'h-full w-full object-cover object-[50%_20%]'
                       : 'h-full w-full object-cover object-top'
                   }
                 />

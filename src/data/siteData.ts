@@ -75,7 +75,7 @@ export const DEFAULT_PROFILE: SiteProfile = {
   email: 'officialrihan8009@gmail.com',
   phone: '+91 8299478586',
   whatsapp: '918299478586',
-  heroImage: '/assets/aistudio/WhatsApp_Image_2027-01-01_at_9.01.50_AM_6c7c0a62.jpeg',
+  heroImage: '/assets/aistudio/WhatsApp_Image_2027-01-01_at_9.18.15_AM_e4ad62ac.jpeg',
   highlights: [
     {
       id: 'models',
@@ -303,7 +303,12 @@ export function loadProfile(): SiteProfile {
           : parsed.name,
       phone: parsed.phone || DEFAULT_PROFILE.phone,
       whatsapp: parsed.whatsapp || DEFAULT_PROFILE.whatsapp,
-      heroImage: parsed.heroImage || DEFAULT_PROFILE.heroImage,
+      heroImage:
+        !parsed.heroImage ||
+        parsed.heroImage ===
+          '/assets/aistudio/WhatsApp_Image_2027-01-01_at_9.01.50_AM_6c7c0a62.jpeg'
+          ? DEFAULT_PROFILE.heroImage
+          : parsed.heroImage,
       highlights:
         Array.isArray(parsed.highlights) && parsed.highlights.length === 4
           ? parsed.highlights
