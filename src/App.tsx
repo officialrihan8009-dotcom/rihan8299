@@ -270,8 +270,8 @@ export default function App() {
       <main>
         {/* 1. Split-Screen Hero Section */}
         <section className="mx-auto max-w-[1200px] px-6 pt-10 pb-14 md:px-10 md:pt-14 md:pb-20">
-          <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="flex flex-col justify-between lg:col-span-7 lg:py-3">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="flex flex-col justify-between lg:col-span-8 lg:py-2">
               <div>
                 <p className="text-sm font-medium text-[#60A5FA]">
                   {profile.kicker}
@@ -328,18 +328,28 @@ export default function App() {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="aspect-[3/4] w-full overflow-hidden rounded-2xl bg-[#11161F] ring-1 ring-inset ring-white/10 lg:h-full lg:aspect-auto lg:min-h-[460px]">
-                <ResilientImage
-                  src={profile.heroImage}
-                  alt={`Portrait of ${profile.name}`}
-                  fallbackTitle={profile.name}
-                  className={
-                    profile.heroImage === DEFAULT_PROFILE.heroImage
-                      ? 'h-full w-full object-cover object-[50%_20%]'
-                      : 'h-full w-full object-cover object-top'
-                  }
-                />
+            <div className="flex justify-center lg:col-span-4 lg:justify-end">
+              <div className="w-[240px] rounded-2xl border border-[#1F2937] bg-[#11161F] p-3.5 sm:w-[270px]">
+                <div className="aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#0A0D12] ring-1 ring-inset ring-white/10">
+                  <ResilientImage
+                    src={profile.heroImage}
+                    alt="Portrait of RIHAN"
+                    fallbackTitle="RIHAN"
+                    className={
+                      profile.heroImage === DEFAULT_PROFILE.heroImage
+                        ? 'h-full w-full object-cover object-[50%_20%]'
+                        : 'h-full w-full object-cover object-top'
+                    }
+                  />
+                </div>
+                <div className="mt-3.5 pb-0.5 text-center">
+                  <p className="font-display text-2xl font-bold tracking-[0.1em] text-[#F8FAFC] uppercase">
+                    RIHAN
+                  </p>
+                  <p className="mt-0.5 text-xs font-medium text-[#94A3B8]">
+                    {profile.name} · Mobile Servicing
+                  </p>
+                </div>
               </div>
             </div>
           </div>
