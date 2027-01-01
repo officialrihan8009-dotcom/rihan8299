@@ -73,8 +73,8 @@ export const DEFAULT_PROFILE: SiteProfile = {
     'Built by Rihan for repair shops and everyday technicians who want fast file downloads, organized driver packs, clear pricing, and direct human support without confusing ads or broken links.',
   location: 'India · Direct Support',
   email: 'officialrihan8009@gmail.com',
-  phone: '',
-  whatsapp: '',
+  phone: '+91 8299478586',
+  whatsapp: '918299478586',
   heroImage: '/assets/aistudio/WhatsApp_Image_2027-01-01_at_9.01.50_AM_6c7c0a62.jpeg',
   highlights: [
     {
@@ -301,6 +301,8 @@ export function loadProfile(): SiteProfile {
         !parsed.name || parsed.name === 'Rihan'
           ? DEFAULT_PROFILE.name
           : parsed.name,
+      phone: parsed.phone || DEFAULT_PROFILE.phone,
+      whatsapp: parsed.whatsapp || DEFAULT_PROFILE.whatsapp,
       heroImage: parsed.heroImage || DEFAULT_PROFILE.heroImage,
       highlights:
         Array.isArray(parsed.highlights) && parsed.highlights.length === 4

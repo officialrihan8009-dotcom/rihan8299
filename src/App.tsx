@@ -7,7 +7,6 @@ import {
   Link2,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
   Search,
   Upload,
@@ -32,6 +31,7 @@ import { AppDetailModal } from './components/AppDetailModal';
 import { AppEditorDrawer } from './components/AppEditorDrawer';
 import { ImeiChecker } from './components/ImeiChecker';
 import { CustomizeDrawer } from './components/CustomizeDrawer';
+import { WhatsAppIcon } from './components/WhatsAppIcon';
 import {
   deleteSoftwareFile,
   downloadStoredSoftware,
@@ -234,7 +234,11 @@ export default function App() {
     )}`;
   };
 
-  const whatsappDigits = profile.whatsapp.replace(/\D/g, '');
+  const rawWhatsappDigits = profile.whatsapp.replace(/\D/g, '');
+  const whatsappDigits =
+    rawWhatsappDigits.length === 10
+      ? `91${rawWhatsappDigits}`
+      : rawWhatsappDigits;
   const whatsappHref = whatsappDigits
     ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
         message || `Hi ${profile.name}, I need help with a GSM service or software.`
@@ -298,6 +302,17 @@ export default function App() {
                     <Upload className="h-4 w-4 text-[#60A5FA]" aria-hidden="true" />
                     Upload File / Link
                   </button>
+                  {whatsappHref && (
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-[#052E16] transition-colors hover:bg-[#1EBE57] whitespace-nowrap shrink-0"
+                    >
+                      <WhatsAppIcon className="h-4 w-4" />
+                      WhatsApp
+                    </a>
+                  )}
                 </div>
               </div>
 
@@ -542,10 +557,10 @@ export default function App() {
                       href={whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#0D9488] whitespace-nowrap"
+                      className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2 text-sm font-semibold text-[#052E16] transition-colors hover:bg-[#1EBE57] whitespace-nowrap"
                     >
-                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                      Chat on WhatsApp
+                      <WhatsAppIcon className="h-4 w-4" />
+                      Chat on WhatsApp ({profile.phone || profile.whatsapp})
                     </a>
                   )}
 
@@ -590,10 +605,10 @@ export default function App() {
                             href={whatsappHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0F766E] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0D9488] whitespace-nowrap"
+                            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-[#052E16] transition-colors hover:bg-[#1EBE57] whitespace-nowrap"
                           >
+                            <WhatsAppIcon className="h-4 w-4" />
                             Send via WhatsApp
-                            <MessageCircle className="h-4 w-4" aria-hidden="true" />
                           </a>
                         )}
                         <button
@@ -799,6 +814,20 @@ export default function App() {
         onSave={handleSaveProfile}
         onReset={handleResetProfile}
       />
+
+      {/* Floating Direct WhatsApp Button */}
+      {whatsappHref && (
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Chat on WhatsApp (${profile.phone || profile.whatsapp})`}
+          title={`WhatsApp: ${profile.phone || profile.whatsapp}`}
+          className="fixed right-5 bottom-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/40 transition-transform duration-150 hover:scale-105 hover:bg-[#1EBE57] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
+        >
+          <WhatsAppIcon className="h-7 w-7" />
+        </a>
+      )}
     </div>
   );
 }
